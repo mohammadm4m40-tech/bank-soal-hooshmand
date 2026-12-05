@@ -198,7 +198,7 @@ answer:"گزینه ۱: مهم",
 explanation:"Important به معنی مهم است."
 }
 
-];,
+,
 {
 grade:"هفتم", subject:"ریاضی", chapter:"فصل ۲: عددهای صحیح",
 type:"تستی", difficulty:"آسان",
