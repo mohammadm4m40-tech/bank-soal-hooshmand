@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بانک سؤال هوشمند</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Tahoma, sans-serif;
+      background: #f3f4ff;
+      color: #24234a;
+    }
+    header {
+      background: linear-gradient(135deg, #342078, #7655df);
+      color: white;
+      text-align: center;
+      padding: 45px 15px;
+    }
+    header h1 { font-size: 32px; }
+    header p { color: #e6e0ff; }
+    main {
+      max-width: 700px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+    .panel {
+      background: white;
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 5px 25px #25205a12;
+    }
+    label {
+      display: block;
+      margin: 18px 0 8px;
+      font-weight: bold;
+    }
+    select, button {
+      width: 100%;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+    select {
+      border: 1px solid #d8d5ed;
+      background: white;
+    }
+    button {
+      margin-top: 25px;
+      border: 0;
+      background: #6848d5;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover { background: #4c32ae; }
+    #message {
+      margin-top: 20px;
+      text-align: center;
+      line-height: 2;
+    }
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>📚 بانک سؤال هوشمند</h1>
+  <p>یادگیری بهتر، تمرین بیشتر، موفقیت بزرگ‌تر</p>
+</header>
+
+<main>
+  <section class="panel">
+    <h2>شروع یادگیری و آزمون</h2>
+
+    <label for="grade">۱. پایه تحصیلی</label>
+    <select id="grade">
+      <option value="">انتخاب پایه</option>
+      <option value="7">هفتم</option>
+      <option value="8">هشتم</option>
+      <option value="9">نهم</option>
+    </select>
+
+    <label for="subject">۲. درس موردنظر</label>
+    <select id="subject">
+      <option value="">ابتدا پایه را انتخاب کن</option>
+    </select>
+
+    <label for="topic">۳. مبحث موردنظر</label>
+    <select id="topic">
+      <option value="">ابتدا درس را انتخاب کن</option>
+    </select>
+
+    <button onclick="startQuiz()">رفتن به بانک سؤال</button>
+
+    <div id="message"></div>
+  </section>
+</main>
+
+<footer>
+  ساخته‌شده با علاقه برای دانش‌آموزان پایه هفتم تا نهم 💜
+</footer>
+
+<script>
+const subjects = {
+  7: ["ریاضی", "علوم", "فارسی", "عربی", "انگلیسی", "مطالعات اجتماعی"],
+  8: ["ریاضی", "علوم", "فارسی", "عربی", "انگلیسی", "مطالعات اجتماعی"],
+  9: ["ریاضی", "علوم", "فارسی", "عربی", "انگلیسی", "مطالعات اجتماعی"]
+};
+
+const topics = {
+  "ریاضی": ["عددهای صحیح و گویا", "جبر و معادله", "هندسه"],
+  "علوم": ["مواد و نقش آنها", "اتم‌ها", "انرژی"],
+  "فارسی": ["واژه و معنی", "دستور زبان", "آرایه‌های ادبی"],
+  "عربی": ["واژگان", "ترجمه", "قواعد"],
+  "انگلیسی": ["واژگان", "گرامر", "درک مطلب"],
+  "مطالعات اجتماعی": ["تاریخ", "جغرافیا", "مدنی"]
+};
+
+const grade = document.getElementById("grade");
+const subject = document.getElementById("subject");
+const topic = document.getElementById("topic");
+
+grade.addEventListener("change", function() {
+  subject.innerHTML = '<option value="">انتخاب درس</option>';
+  topic.innerHTML = '<option value="">ابتدا درس را انتخاب کن</option>';
+
+  (subjects[grade.value] || []).forEach(name => {
+    subject.innerHTML += `<option>${name}</option>`;
+  });
+});
+
+subject.addEventListener("change", function() {
+  topic.innerHTML = '<option value="">انتخاب مبحث</option>';
+
+  (topics[subject.value] || []).forEach(name => {
+    topic.innerHTML += `<option>${name}</option>`;
+  });
+});
+
+function startQuiz() {
+  const message = document.getElementById("message");
+
+  if (!grade.value || !subject.value || !topic.value) {
+    message.textContent = "لطفاً پایه، درس و مبحث را انتخاب کن.";
+    return;
+  }
+
+  message.textContent =
+    "انتخاب شما ثبت شد! بخش سؤال‌های این مبحث را در مرحله بعد می‌سازیم.";
+}
+</script>
+
+</body>
+</html>
