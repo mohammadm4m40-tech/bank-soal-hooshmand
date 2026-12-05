@@ -4,158 +4,559 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>بانک سؤال هوشمند</title>
+  <title>بانک سؤال هوشمند | یادگیری هوشمند</title>
+
   <style>
-    * { box-sizing: border-box; }
-    body {
+    * {
+      box-sizing: border-box;
       margin: 0;
-      font-family: Tahoma, sans-serif;
-      background: #f3f4ff;
-      color: #24234a;
+      padding: 0;
     }
-    header {
-      background: linear-gradient(135deg, #342078, #7655df);
-      color: white;
-      text-align: center;
-      padding: 45px 15px;
+
+    :root {
+      --bg: #0b0915;
+      --panel: #151125;
+      --panel2: #1d1732;
+      --purple: #9167ff;
+      --purple2: #7045e8;
+      --text: #f7f3ff;
+      --muted: #aaa1c2;
+      --border: #30264b;
     }
-    header h1 { font-size: 32px; }
-    header p { color: #e6e0ff; }
-    main {
-      max-width: 700px;
-      margin: 30px auto;
-      padding: 20px;
+
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(ellipse at 80% 0%, #38206a55, transparent 38%),
+        radial-gradient(ellipse at 0% 50%, #25134a44, transparent 35%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.8;
     }
-    .panel {
-      background: white;
-      padding: 25px;
-      border-radius: 20px;
-      box-shadow: 0 5px 25px #25205a12;
+
+    button, select {
+      font-family: inherit;
     }
-    label {
-      display: block;
-      margin: 18px 0 8px;
+
+    .container {
+      width: min(1120px, 92%);
+      margin: auto;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-size: 19px;
       font-weight: bold;
     }
-    select, button {
-      width: 100%;
-      padding: 14px;
-      border-radius: 10px;
-      font-size: 16px;
+
+    .logo span {
+      color: var(--purple);
     }
-    select {
-      border: 1px solid #d8d5ed;
-      background: white;
+
+    .nav-tag {
+      color: #d7caff;
+      background: #291d45;
+      border: 1px solid #49346f;
+      padding: 7px 14px;
+      border-radius: 30px;
+      font-size: 12px;
     }
-    button {
-      margin-top: 25px;
-      border: 0;
-      background: #6848d5;
+
+    .hero {
+      text-align: center;
+      padding: 65px 15px 40px;
+    }
+
+    .hero-label {
+      display: inline-block;
+      background: #25183f;
+      color: #c9b5ff;
+      border: 1px solid #51368a;
+      border-radius: 30px;
+      padding: 7px 16px;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(30px, 5vw, 52px);
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 span {
+      color: #a98aff;
+      text-shadow: 0 0 30px #8c5cff77;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 580px;
+      margin: 0 auto;
+      font-size: 15px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin: 30px 0 45px;
+    }
+
+    .stat {
+      background: linear-gradient(145deg, #1d1731, #131020);
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      padding: 19px;
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 23px;
+      color: #b69aff;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .section-title {
+      margin-bottom: 18px;
+    }
+
+    .section-title h2 {
+      font-size: 23px;
+      margin-bottom: 5px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .grade-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 42px;
+    }
+
+    .grade-card {
+      background: linear-gradient(145deg, #21183a, #151125);
+      border: 1px solid var(--border);
+      border-radius: 19px;
+      padding: 25px 15px;
+      text-align: center;
+      cursor: pointer;
+      transition: .25s;
+      color: white;
+    }
+
+    .grade-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--purple);
+      box-shadow: 0 10px 35px #7045e833;
+    }
+
+    .grade-card.active {
+      border: 2px solid var(--purple);
+      background: linear-gradient(145deg, #382267, #211637);
+      box-shadow: 0 0 25px #7045e833;
+    }
+
+    .grade-icon {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+
+    .grade-card h3 {
+      font-size: 19px;
+    }
+
+    .grade-card p {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .content-panel {
+      background: linear-gradient(145deg, #19142a, #110e1d);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 25px;
+      margin-bottom: 35px;
+    }
+
+    .subject-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .subject-card {
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 17px 10px;
       color: white;
       cursor: pointer;
-      font-weight: bold;
+      transition: .2s;
+      font-size: 14px;
     }
-    button:hover { background: #4c32ae; }
-    #message {
+
+    .subject-card:hover,
+    .subject-card.active {
+      border-color: var(--purple);
+      background: #35235a;
+    }
+
+    .subject-card span {
+      display: block;
+      font-size: 25px;
+      margin-bottom: 5px;
+    }
+
+    .topic-area {
+      margin-top: 25px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+
+    select {
+      width: 100%;
+      background: #211a35;
+      border: 1px solid #49376b;
+      border-radius: 12px;
+      padding: 14px;
+      color: white;
+      font-size: 14px;
+      outline: none;
+      margin-top: 10px;
+    }
+
+    select:focus {
+      border-color: var(--purple);
+    }
+
+    .main-button {
+      width: 100%;
+      border: none;
+      border-radius: 13px;
+      padding: 15px;
       margin-top: 20px;
-      text-align: center;
-      line-height: 2;
+      background: linear-gradient(100deg, #7045e8, #a06cff);
+      color: white;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: .2s;
+      box-shadow: 0 7px 25px #7045e844;
     }
+
+    .main-button:hover {
+      filter: brightness(1.13);
+      transform: translateY(-2px);
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin: 20px 0 55px;
+    }
+
+    .feature {
+      background: #171326;
+      border: 1px solid var(--border);
+      padding: 20px;
+      border-radius: 16px;
+    }
+
+    .feature span {
+      font-size: 27px;
+    }
+
+    .feature h3 {
+      font-size: 15px;
+      margin: 8px 0 4px;
+    }
+
+    .feature p {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    #message {
+      color: #d7caff;
+      text-align: center;
+      margin-top: 15px;
+      font-size: 13px;
+    }
+
     footer {
       text-align: center;
-      padding: 25px;
-      color: #777;
+      padding: 25px 10px;
+      color: #817795;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    @media (max-width: 650px) {
+      .stats, .grade-grid, .features {
+        grid-template-columns: 1fr;
+      }
+
+      .subject-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero {
+        padding-top: 42px;
+      }
+
+      .content-panel {
+        padding: 17px;
+      }
     }
   </style>
 </head>
+
 <body>
 
-<header>
-  <h1>📚 بانک سؤال هوشمند</h1>
-  <p>یادگیری بهتر، تمرین بیشتر، موفقیت بزرگ‌تر</p>
-</header>
+  <div class="container">
 
-<main>
-  <section class="panel">
-    <h2>شروع یادگیری و آزمون</h2>
+    <nav>
+      <div class="logo">📚 بانک سؤال <span>هوشمند</span></div>
+      <div class="nav-tag">نسخه آموزشی</div>
+    </nav>
 
-    <label for="grade">۱. پایه تحصیلی</label>
-    <select id="grade">
-      <option value="">انتخاب پایه</option>
-      <option value="7">هفتم</option>
-      <option value="8">هشتم</option>
-      <option value="9">نهم</option>
-    </select>
+    <header class="hero">
+      <div class="hero-label">✨ مسیر جدید یادگیری شروع شده!</div>
+      <h1>هوشمندانه تمرین کن،<br><span>درخشان‌تر نتیجه بگیر</span></h1>
+      <p>
+        مجموعه‌ای برای تمرین، آزمون و یادگیری دانش‌آموزان
+        پایه‌های هفتم، هشتم و نهم
+      </p>
+    </header>
 
-    <label for="subject">۲. درس موردنظر</label>
-    <select id="subject">
-      <option value="">ابتدا پایه را انتخاب کن</option>
-    </select>
+    <section class="stats">
+      <div class="stat">
+        <strong>۳ پایه</strong>
+        <span>پوشش تحصیلی</span>
+      </div>
+      <div class="stat">
+        <strong>چندین درس</strong>
+        <span>موضوعات آموزشی</span>
+      </div>
+      <div class="stat">
+        <strong>۲۴/۷</strong>
+        <span>دسترسی به سایت</span>
+      </div>
+    </section>
 
-    <label for="topic">۳. مبحث موردنظر</label>
-    <select id="topic">
-      <option value="">ابتدا درس را انتخاب کن</option>
-    </select>
+    <section>
+      <div class="section-title">
+        <h2>🎓 پایه تحصیلی خودت را انتخاب کن</h2>
+        <p>برای شروع، پایه‌ای که در آن درس می‌خوانی انتخاب کن.</p>
+      </div>
 
-    <button onclick="startQuiz()">رفتن به بانک سؤال</button>
+      <div class="grade-grid">
+        <button class="grade-card" data-grade="7">
+          <div class="grade-icon">🚀</div>
+          <h3>پایه هفتم</h3>
+          <p>شروع مسیر متوسطه اول</p>
+        </button>
 
-    <div id="message"></div>
-  </section>
-</main>
+        <button class="grade-card" data-grade="8">
+          <div class="grade-icon">⚡</div>
+          <h3>پایه هشتم</h3>
+          <p>یک قدم جلوتر</p>
+        </button>
 
-<footer>
-  ساخته‌شده با علاقه برای دانش‌آموزان پایه هفتم تا نهم 💜
-</footer>
+        <button class="grade-card" data-grade="9">
+          <div class="grade-icon">🏆</div>
+          <h3>پایه نهم</h3>
+          <p>آمادگی برای آینده</p>
+        </button>
+      </div>
+    </section>
 
-<script>
-const subjects = {
-  7: ["ریاضی", "علوم", "فارسی", "عربی", "انگلیسی", "مطالعات اجتماعی"],
-  8: ["ریاضی", "علوم", "فارسی", "عربی", "انگلیسی", "مطالعات اجتماعی"],
-  9: ["ریاضی", "علوم", "فارسی", "عربی", "انگلیسی", "مطالعات اجتماعی"]
-};
+    <section class="content-panel">
+      <div class="section-title">
+        <h2>📖 انتخاب درس و مبحث</h2>
+        <p>ابتدا پایه و سپس درس و مبحث موردنظر را انتخاب کن.</p>
+      </div>
 
-const topics = {
-  "ریاضی": ["عددهای صحیح و گویا", "جبر و معادله", "هندسه"],
-  "علوم": ["مواد و نقش آنها", "اتم‌ها", "انرژی"],
-  "فارسی": ["واژه و معنی", "دستور زبان", "آرایه‌های ادبی"],
-  "عربی": ["واژگان", "ترجمه", "قواعد"],
-  "انگلیسی": ["واژگان", "گرامر", "درک مطلب"],
-  "مطالعات اجتماعی": ["تاریخ", "جغرافیا", "مدنی"]
-};
+      <div id="subjectGrid" class="subject-grid">
+        <p style="color:#aaa1c2">ابتدا پایه تحصیلی را انتخاب کن.</p>
+      </div>
 
-const grade = document.getElementById("grade");
-const subject = document.getElementById("subject");
-const topic = document.getElementById("topic");
+      <div class="topic-area">
+        <label for="topic">انتخاب فصل یا مبحث:</label>
+        <select id="topic">
+          <option value="">ابتدا درس را انتخاب کن</option>
+        </select>
 
-grade.addEventListener("change", function() {
-  subject.innerHTML = '<option value="">انتخاب درس</option>';
-  topic.innerHTML = '<option value="">ابتدا درس را انتخاب کن</option>';
+        <button class="main-button" onclick="startQuiz()">
+          شروع و مشاهده سؤال‌ها ←
+        </button>
 
-  (subjects[grade.value] || []).forEach(name => {
-    subject.innerHTML += `<option>${name}</option>`;
-  });
-});
+        <div id="message"></div>
+      </div>
+    </section>
 
-subject.addEventListener("change", function() {
-  topic.innerHTML = '<option value="">انتخاب مبحث</option>';
+    <section>
+      <div class="section-title">
+        <h2>💎 امکانات بانک سؤال</h2>
+        <p>ابزارهایی برای یادگیری بهتر و تمرین بیشتر</p>
+      </div>
 
-  (topics[subject.value] || []).forEach(name => {
-    topic.innerHTML += `<option>${name}</option>`;
-  });
-});
+      <div class="features">
+        <div class="feature">
+          <span>📝</span>
+          <h3>نمونه سؤال متنوع</h3>
+          <p>سؤال‌های تستی و تشریحی برای تمرین.</p>
+        </div>
 
-function startQuiz() {
-  const message = document.getElementById("message");
+        <div class="feature">
+          <span>⏱️</span>
+          <h3>آزمون زمان‌دار</h3>
+          <p>تمرین در شرایط شبیه امتحان.</p>
+        </div>
 
-  if (!grade.value || !subject.value || !topic.value) {
-    message.textContent = "لطفاً پایه، درس و مبحث را انتخاب کن.";
-    return;
-  }
+        <div class="feature">
+          <span>📊</span>
+          <h3>بررسی نتیجه</h3>
+          <p>مشاهده نمره و پاسخ‌های درست.</p>
+        </div>
+      </div>
+    </section>
 
-  message.textContent =
-    "انتخاب شما ثبت شد! بخش سؤال‌های این مبحث را در مرحله بعد می‌سازیم.";
-}
-</script>
+  </div>
+
+  <footer>
+    بانک سؤال هوشمند | ساخته‌شده برای یادگیری بهتر 💜
+  </footer>
+
+  <script>
+    const subjects = {
+      7: [
+        ["ریاضی", "➗"],
+        ["علوم", "🔬"],
+        ["فارسی", "📚"],
+        ["عربی", "🌙"],
+        ["انگلیسی", "🔤"],
+        ["مطالعات اجتماعی", "🌍"],
+        ["پیام‌های آسمان", "✨"],
+        ["قرآن", "📖"]
+      ],
+      8: [
+        ["ریاضی", "➗"],
+        ["علوم", "🔬"],
+        ["فارسی", "📚"],
+        ["عربی", "🌙"],
+        ["انگلیسی", "🔤"],
+        ["مطالعات اجتماعی", "🌍"],
+        ["پیام‌های آسمان", "✨"],
+        ["قرآن", "📖"]
+      ],
+      9: [
+        ["ریاضی", "➗"],
+        ["علوم", "🔬"],
+        ["فارسی", "📚"],
+        ["عربی", "🌙"],
+        ["انگلیسی", "🔤"],
+        ["مطالعات اجتماعی", "🌍"],
+        ["پیام‌های آسمان", "✨"],
+        ["قرآن", "📖"]
+      ]
+    };
+
+    const topics = {
+      "ریاضی": ["فصل اول", "فصل دوم", "فصل سوم", "فصل چهارم"],
+      "علوم": ["فصل اول", "فصل دوم", "فصل سوم", "فصل چهارم"],
+      "فارسی": ["درس اول", "درس دوم", "درس سوم", "درس چهارم"],
+      "عربی": ["درس اول", "درس دوم", "درس سوم"],
+      "انگلیسی": ["درس اول", "درس دوم", "درس سوم"],
+      "مطالعات اجتماعی": ["درس اول", "درس دوم", "درس سوم"],
+      "پیام‌های آسمان": ["درس اول", "درس دوم", "درس سوم"],
+      "قرآن": ["درس اول", "درس دوم", "درس سوم"]
+    };
+
+    let selectedGrade = "";
+    let selectedSubject = "";
+
+    const gradeCards = document.querySelectorAll(".grade-card");
+    const subjectGrid = document.getElementById("subjectGrid");
+    const topicSelect = document.getElementById("topic");
+    const message = document.getElementById("message");
+
+    gradeCards.forEach(card => {
+      card.addEventListener("click", () => {
+        selectedGrade = card.dataset.grade;
+        selectedSubject = "";
+
+        gradeCards.forEach(item => item.classList.remove("active"));
+        card.classList.add("active");
+
+        topicSelect.innerHTML =
+          '<option value="">ابتدا درس را انتخاب کن</option>';
+
+        subjectGrid.innerHTML = "";
+
+        subjects[selectedGrade].forEach(item => {
+          const button = document.createElement("button");
+          button.className = "subject-card";
+          button.innerHTML = `<span>${item[1]}</span>${item[0]}`;
+
+          button.addEventListener("click", () => {
+            selectedSubject = item[0];
+
+            document.querySelectorAll(".subject-card")
+              .forEach(btn => btn.classList.remove("active"));
+
+            button.classList.add("active");
+
+            topicSelect.innerHTML =
+              '<option value="">انتخاب مبحث</option>';
+
+            (topics[selectedSubject] || []).forEach(topic => {
+              const option = document.createElement("option");
+              option.value = topic;
+              option.textContent = topic;
+              topicSelect.appendChild(option);
+            });
+          });
+
+          subjectGrid.appendChild(button);
+        });
+
+        message.textContent = "حالا درس موردنظرت را انتخاب کن.";
+      });
+    });
+
+    function startQuiz() {
+      if (!selectedGrade || !selectedSubject || !topicSelect.value) {
+        message.textContent =
+          "لطفاً پایه، درس و مبحث را کامل انتخاب کن.";
+        return;
+      }
+
+      message.textContent =
+        "انتخاب شما ثبت شد! بخش بانک سؤال این مبحث را در مرحله بعد تکمیل می‌کنیم.";
+    }
+  </script>
 
 </body>
 </html>
+
