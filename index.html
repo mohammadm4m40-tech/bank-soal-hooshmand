@@ -3,858 +3,801 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#17112b">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>بانک سؤال هوشمند</title>
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
 
 :root {
- --bg:#100d1c;
- --panel:#19142a;
- --panel2:#241d3d;
- --line:#393052;
- --text:#f7f3ff;
- --muted:#b7adc9;
- --purple:#9b78f5;
- --mint:#61d9bb;
+  --bg: #100b1d;
+  --panel: #1b1230;
+  --panel2: #24183b;
+  --purple: #914cff;
+  --purple2: #b68aff;
+  --text: #f5efff;
+  --muted: #b9aaca;
+  --border: #382650;
+  --green: #42d69a;
+  --yellow: #ffd166;
 }
-*{box-sizing:border-box}
-body{
- margin:0;
- background:radial-gradient(circle at 12% 0%,#30204f 0,transparent 28%),var(--bg);
- color:var(--text);
- font-family:Vazirmatn,Tahoma,sans-serif;
- min-height:100vh
+
+* {
+  box-sizing: border-box;
 }
-button,select,input{font:inherit}
-button{cursor:pointer}
-.top{
- max-width:1450px;
- margin:auto;
- padding:24px;
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:18px
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Vazirmatn', Tahoma, sans-serif;
+  line-height: 1.9;
 }
-.brand{display:flex;align-items:center;gap:13px}
-.logo{
- width:48px;height:48px;border-radius:16px;
- background:linear-gradient(135deg,#a88aff,#6847ca);
- display:grid;place-items:center;font-size:24px
-}
-h1{font-size:22px;margin:0;font-weight:800}
-.sub{color:var(--muted);font-size:12px;margin-top:3px}
-.year{
- border:1px solid var(--line);border-radius:999px;
- padding:8px 13px;color:#d9cff0;font-size:12px;
- background:#1a1530
-}
-.wrap{max-width:1450px;margin:auto;padding:14px 24px 40px}
-.hero{
- background:linear-gradient(110deg,#35245c,#21183c 65%,#1b1630);
- border:1px solid #55417d;border-radius:24px;
- padding:26px 28px;display:flex;
- justify-content:space-between;align-items:center;gap:20px
-}
-.hero h2{margin:0 0 8px;font-size:23px}
-.hero p{margin:0;color:#d0c4e7;font-size:13px;line-height:2}
-.hero-badge{
- background:#ffffff12;border:1px solid #ffffff24;
- border-radius:16px;padding:12px 16px;
- min-width:145px;text-align:center
-}
-.hero-badge strong{display:block;font-size:22px;color:var(--mint)}
-.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
-.stat{
- background:#ffffff0d;border:1px solid #ffffff18;
- border-radius:12px;padding:8px 12px;
- font-size:11px;color:#ded4ef
-}
-.layout{
- display:grid;grid-template-columns:315px minmax(0,1fr);
- gap:20px;margin-top:20px;align-items:start
-}
-.sidebar,.mainbox{
- background:#171326;border:1px solid var(--line);
- border-radius:22px
-}
-.sidebar{padding:18px;position:sticky;top:14px}
-.side-title{font-size:15px;font-weight:800;margin:0 0 16px}
-.field{margin-bottom:13px}
-.field label{
- display:block;color:#d5cbe6;font-size:12px;
- margin-bottom:7px;font-weight:600
-}
-select,input{
- width:100%;border:1px solid #41365b;
- border-radius:12px;background:#211b36;
- color:var(--text);padding:11px 12px;outline:none
-}
-select:focus,input:focus{border-color:var(--purple)}
-select:disabled{opacity:.55}
-.btn{border:0;border-radius:12px;padding:11px 15px;font-weight:700}
-.primary{
- background:linear-gradient(135deg,#a486ff,#7553d8);
- color:white;width:100%
-}
-.ghost{background:#2b2342;color:#ded5f0;border:1px solid #45385f}
-.filter-note{
- font-size:10px;color:var(--muted);line-height:1.9;
- background:#211b36;border-radius:12px;padding:10px;margin-top:12px
-}
-.mainbox{padding:20px;min-height:620px}
-.toolbar{
- display:flex;justify-content:space-between;
- align-items:center;gap:12px;margin-bottom:17px;flex-wrap:wrap
-}
-.toolbar h3{margin:0;font-size:17px}
-.count{font-size:12px;color:var(--muted)}
-.searchrow{display:flex;gap:9px;min-width:min(100%,360px)}
-.searchrow input{flex:1}
-.pills{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 18px}
-.pill{
- font-size:11px;color:#d8cfee;background:#2a2241;
- border:1px solid #45385f;border-radius:999px;padding:6px 10px
-}
-.section-title{font-size:14px;margin:0 0 10px}
-.subject-grid{
- display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
- gap:9px;margin:12px 0 18px
-}
-.subject{
- background:#211b36;border:1px solid #41365b;
- border-radius:13px;padding:12px;text-align:right;
- color:var(--text);font-size:12px
-}
-.subject:hover,.subject.active{border-color:var(--purple);background:#30244e}
-.subject small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
-.notice{
- background:#2c2519;border:1px solid #65512c;
- color:#f5dfad;padding:12px 14px;border-radius:13px;
- font-size:11px;line-height:2;margin:14px 0
-}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.qcard{
- background:linear-gradient(145deg,#241e39,#1c172e);
- border:1px solid #403455;border-radius:17px;padding:16px
-}
-.qtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.tag{font-size:10px;border-radius:999px;padding:5px 9px;background:#49366c;color:#e3d6ff}
-.level{font-size:10px;color:var(--mint)}
-.qcard h4{font-size:14px;line-height:1.9;margin:8px 0 12px}
-.options{display:grid;gap:7px;margin:0 0 12px}
-.option{
- background:#171326;border:1px solid #3c3253;
- padding:8px 10px;border-radius:10px;color:#ddd5eb;font-size:12px
-}
-.answer{
- display:none;background:#17382f;border:1px solid #28634f;
- color:#c5f6e5;padding:10px;border-radius:10px;
- font-size:12px;line-height:1.9;margin:10px 0
-}
-.answer.show{display:block}
-.qactions{display:flex;gap:8px}
-.qactions button{font-size:11px;padding:8px 11px}
-.empty{
- grid-column:1/-1;text-align:center;padding:45px 18px;
- color:var(--muted);border:1px dashed #51436d;
- border-radius:16px;line-height:2
-}
-.meta{font-size:10px;color:var(--muted);line-height:1.8}
-.bookinfo{
- background:#211b36;border:1px solid #41365b;
- padding:12px 14px;border-radius:13px;margin:10px 0 16px;
- font-size:11px;line-height:2;color:#d8cfea
-}
-.source{color:#c3afff;text-decoration:none}
-.footer{text-align:center;color:#817795;font-size:11px;padding:24px 0 5px}
-@media(max-width:1000px){
- .layout{grid-template-columns:1fr}
- .sidebar{position:static}
- .subject-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
-@media(max-width:650px){
- .top{padding:18px 14px}
- .wrap{padding:10px 14px 30px}
- .hero{padding:20px;align-items:flex-start;flex-direction:column}
- .hero h2{font-size:19px}
- .mainbox{padding:14px}
- .searchrow{width:100%}
- .year{display:none}
- .subject-grid{grid-template-columns:repeat(2,1fr)}
- .cards{grid-template-columns:1fr}
-}
+
 .site-banner {
   display: block;
-  width: 100%;
+  width: min(1100px, calc(100% - 32px));
   height: auto;
-  max-height: 360px;
+  max-height: 230px;
   object-fit: cover;
   border-radius: 18px;
   margin: 20px auto;
-  box-shadow: 0 8px 30px rgba(120, 40, 255, 0.3);
+  box-shadow: 0 8px 30px rgba(120, 40, 255, .25);
+}
+
+header {
+  text-align: center;
+  padding: 8px 16px 22px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 27px;
+  color: var(--purple2);
+}
+
+header p {
+  margin: 4px 0;
+  color: var(--muted);
+}
+
+.container {
+  width: min(1250px, 96%);
+  margin: auto;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 20px;
+  align-items: start;
+  padding-bottom: 40px;
+}
+
+.filters, .main-panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px;
+}
+
+.filters {
+  position: sticky;
+  top: 12px;
+}
+
+.filters h2, .main-panel h2 {
+  margin: 0 0 15px;
+  color: var(--purple2);
+  font-size: 19px;
+}
+
+.field {
+  margin-bottom: 14px;
+}
+
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+select, input[type="search"] {
+  width: 100%;
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 11px 12px;
+  border-radius: 10px;
+  font: inherit;
+  outline: none;
+}
+
+select:focus, input:focus {
+  border-color: var(--purple);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.reset-btn, .show-answer, .search-btn {
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 15px;
+  font-weight: 700;
+}
+
+.reset-btn {
+  width: 100%;
+  color: white;
+  background: #49305f;
+}
+
+.search-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.search-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+.search-btn {
+  color: white;
+  background: var(--purple);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.stat {
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+  text-align: center;
+}
+
+.stat strong {
+  display: block;
+  color: var(--purple2);
+  font-size: 21px;
+}
+
+.stat span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.question-card {
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 17px;
+  margin-bottom: 14px;
+}
+
+.question-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+
+.tag {
+  display: inline-block;
+  background: #392653;
+  color: #decaff;
+  border-radius: 20px;
+  padding: 3px 10px;
+  font-size: 11px;
+}
+
+.tag.easy { color: #80e6b9; }
+.tag.medium { color: var(--yellow); }
+.tag.hard { color: #ff9aab; }
+
+.question-text {
+  font-weight: 600;
+  margin: 10px 0;
+}
+
+.options {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.option {
+  background: #1b1230;
+  border: 1px solid var(--border);
+  padding: 9px 12px;
+  border-radius: 9px;
+}
+
+.answer-area {
+  display: none;
+  background: #182d2a;
+  border: 1px solid #28644e;
+  color: #bdf5dc;
+  border-radius: 10px;
+  padding: 12px;
+  margin-top: 12px;
+}
+
+.answer-area.visible {
+  display: block;
+}
+
+.show-answer {
+  background: #49306f;
+  color: white;
+  margin-top: 8px;
+}
+
+.empty {
+  color: var(--muted);
+  text-align: center;
+  padding: 35px 10px;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+}
+
+@media (max-width: 800px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+  .filters {
+    position: static;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .search-row {
+    flex-direction: column;
+  }
+  header h1 {
+    font-size: 22px;
+  }
 }
 </style>
 </head>
+
 <body>
- <img src="banner.png" alt="بانک سؤال هوشمند" class="site-banner">
-<header class="top">
- <div class="brand">
-  <div class="logo">✦</div>
-  <div>
-   <h1>بانک سؤال هوشمند</h1>
-   <div class="sub">تمرین کن، یاد بگیر، پیشرفت کن</div>
-  </div>
- </div>
- <div class="year">متوسطهٔ اول · سال تحصیلی ۱۴۰۵–۱۴۰۶</div>
+
+<img src="banner.png" alt="بانک سؤال هوشمند" class="site-banner">
+
+<header>
+  <h1>بانک سؤال هوشمند</h1>
+  <p>مجموعه‌ای از پرسش‌های آموزشی برای تمرین و یادگیری</p>
 </header>
 
-<div class="wrap">
- <section class="hero">
-  <div>
-   <h2>یادگیری با تمرین بهتر می‌شود!</h2>
-   <p>پایه، کتاب، فصل و درس را انتخاب کن؛ بعد نوع سؤال و سطح دشواری را مشخص کن.</p>
-   <div class="stats">
-    <span class="stat">۳ پایهٔ تحصیلی</span>
-    <span class="stat">۷ نوع سؤال</span>
-   </div>
-  </div>
-  <div class="hero-badge">
-   <strong>۷ · ۸ · ۹</strong>
-   <span style="font-size:11px;color:#d5c9e8">سه پایهٔ متوسطهٔ اول</span>
-  </div>
- </section>
+<div class="container">
 
- <div class="layout">
-  <aside class="sidebar">
-   <h3 class="side-title">☷ فیلتر سؤال‌ها</h3>
-   <div class="field">
-    <label for="grade">۱. انتخاب پایه</label>
-    <select id="grade">
-     <option value="7">پایه هفتم</option>
-     <option value="8">پایه هشتم</option>
-     <option value="9">پایه نهم</option>
-    </select>
-   </div>
-   <div class="field">
-    <label for="subject">۲. انتخاب کتاب / درس</label>
-    <select id="subject"></select>
-   </div>
-   <div class="field">
-    <label for="chapter">۳. انتخاب فصل یا درس</label>
-    <select id="chapter"></select>
-   </div>
-   <div class="field">
-    <label for="lesson">۴. انتخاب بخش داخل فصل</label>
-    <select id="lesson"></select>
-   </div>
-   <div class="field">
-    <label for="type">۵. نوع سؤال</label>
-    <select id="type">
-     <option value="همه">همهٔ نوع‌ها</option>
-     <option>تستی</option>
-     <option>تشریحی</option>
-     <option>جای خالی</option>
-     <option>درست یا نادرست</option>
-     <option>کوتاه‌پاسخ</option>
-     <option>وصل‌کردنی</option>
-     <option>مسئله‌ای</option>
-    </select>
-   </div>
-   <div class="field">
-    <label for="difficulty">۶. سطح دشواری</label>
-    <select id="difficulty">
-     <option value="همه">همهٔ سطح‌ها</option>
-     <option>آسان</option>
-     <option>متوسط</option>
-     <option>دشوار</option>
-    </select>
-   </div>
-   <button class="btn primary" id="apply">نمایش سؤال‌ها</button>
-   <button class="btn ghost" id="reset" style="width:100%;margin-top:8px">پاک‌کردن فیلترها</button>
-   <div class="filter-note">
-    فصل‌ها و درس‌ها را از فهرست سمت راست انتخاب کن.
-    سؤال‌های نمونه برای آزمایش امکانات سایت هستند.
-   </div>
+  <aside class="filters">
+    <h2>فیلتر سؤال‌ها</h2>
+
+    <div class="field">
+      <label for="gradeFilter">پایه تحصیلی</label>
+      <select id="gradeFilter">
+        <option value="">همه پایه‌ها</option>
+        <option value="هفتم">هفتم</option>
+        <option value="هشتم">هشتم</option>
+        <option value="نهم">نهم</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="subjectFilter">کتاب درسی</label>
+      <select id="subjectFilter">
+        <option value="">همه کتاب‌ها</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="chapterFilter">فصل</label>
+      <select id="chapterFilter">
+        <option value="">همه فصل‌ها</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="typeFilter">نوع سؤال</label>
+      <select id="typeFilter">
+        <option value="">همه نوع‌ها</option>
+        <option value="تستی">چهارگزینه‌ای</option>
+        <option value="تشریحی">تشریحی</option>
+        <option value="جای‌خالی">جای‌خالی</option>
+        <option value="درست/نادرست">درست و نادرست</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="difficultyFilter">سطح دشواری</label>
+      <select id="difficultyFilter">
+        <option value="">همه سطح‌ها</option>
+        <option value="آسان">آسان</option>
+        <option value="متوسط">متوسط</option>
+        <option value="سخت">سخت</option>
+      </select>
+    </div>
+
+    <button class="reset-btn" id="resetBtn">پاک کردن فیلترها</button>
   </aside>
 
-  <main class="mainbox">
-   <div class="toolbar">
-    <div>
-     <h3 id="heading">کتاب‌های پایه هفتم</h3>
-     <div class="count" id="count">یک کتاب را انتخاب کن.</div>
+  <main class="main-panel">
+    <h2>بانک پرسش‌ها</h2>
+
+    <div class="search-row">
+      <input id="searchInput" type="search"
+        placeholder="جست‌وجو در متن سؤال‌ها...">
+      <button class="search-btn" id="searchBtn">جست‌وجو</button>
     </div>
-    <div class="searchrow">
-     <input id="search" placeholder="جست‌وجو در سؤال‌ها و عنوان درس‌ها...">
-     <button class="btn ghost" id="searchBtn">جست‌وجو</button>
+
+    <div class="stats">
+      <div class="stat">
+        <strong id="totalCount">۰</strong>
+        <span>تعداد سؤال‌ها</span>
+      </div>
+      <div class="stat">
+        <strong id="shownCount">۰</strong>
+        <span>سؤال‌های نمایش‌داده‌شده</span>
+      </div>
+      <div class="stat">
+        <strong>۳</strong>
+        <span>پایه تحصیلی</span>
+      </div>
     </div>
-   </div>
-   <div class="pills">
-    <span class="pill" id="gradePill">پایه هفتم</span>
-    <span class="pill" id="subjectPill">همهٔ کتاب‌ها</span>
-    <span class="pill" id="typePill">همهٔ نوع سؤال‌ها</span>
-   </div>
-   <h3 class="section-title">کتاب‌های این پایه</h3>
-   <div class="subject-grid" id="subjectGrid"></div>
-   <div class="bookinfo" id="bookInfo">با انتخاب کتاب، فهرست فصل‌ها و درس‌ها نمایش داده می‌شود.</div>
-   <div class="notice">
-    سؤال‌های داخل نسخهٔ اولیه، نمونه‌های تمرینی هستند و هنوز بانک کامل سؤالات رسمی کتاب‌ها نیستند.
-   </div>
-   <div class="toolbar">
-    <h3>سؤال‌های تمرینی</h3>
-    <span class="count" id="resultCount">۰ سؤال</span>
-   </div>
-   <div class="cards" id="questions"></div>
+
+    <div id="questionList">
+      <div class="empty">در حال آماده‌سازی سؤال‌ها...</div>
+    </div>
   </main>
- </div>
- <div class="footer">بانک سؤال هوشمند · نسخهٔ سه‌پایه‌ای</div>
+
 </div>
+
+<footer>
+  بانک سؤال هوشمند | ویژه دانش‌آموزان پایه‌های هفتم، هشتم و نهم
+</footer>
+
 <script>
-  
-const curriculum = {
-  "7": {
-    "ریاضی": {
-      chapters: [
-        { name: "فصل ۱: راهبردهای حل مسئله", lessons: ["راهبردهای حل مسئله"] },
-        { name: "فصل ۲: عددهای صحیح", lessons: ["معرفی عددهای صحیح", "جمع و تفریق عددهای صحیح"] },
-        { name: "فصل ۳: جبر و معادله", lessons: ["الگوهای عددی", "عبارت‌های جبری", "معادله"] },
-        { name: "فصل ۴: هندسه و استدلال", lessons: ["روابط بین پاره‌خط‌ها", "زاویه‌ها"] },
-        { name: "فصل ۵: شمارنده‌ها و اعداد اول", lessons: ["عددهای اول", "ب.م.م و ک.م.م"] },
-        { name: "فصل ۶: سطح و حجم", lessons: ["محیط و مساحت", "حجم و مساحت جانبی"] }
-      ]
-    },
-    "علوم تجربی": {
-      chapters: [
-        { name: "فصل ۱: تجربه و تفکر", lessons: ["علم و تجربه", "روش علمی"] },
-        { name: "فصل ۲: اندازه‌گیری در علوم", lessons: ["اندازه‌گیری", "واحدها و ابزارها"] },
-        { name: "فصل ۳: اتم‌ها، الفبای مواد", lessons: ["ساختار مواد", "اتم و عنصر"] },
-        { name: "فصل ۴: مواد پیرامون ما", lessons: ["ویژگی مواد", "کاربرد مواد"] },
-        { name: "فصل ۵: از معدن تا خانه", lessons: ["منابع معدنی", "تولید مواد"] },
-        { name: "فصل ۶: سفر آب روی زمین", lessons: ["چرخه آب", "آب‌های سطحی و زیرزمینی"] },
-        { name: "فصل ۷: سفر آب درون زمین", lessons: ["آب‌های زیرزمینی", "نفوذپذیری"] },
-        { name: "فصل ۸: انرژی و تبدیل‌های آن", lessons: ["انواع انرژی", "تبدیل انرژی"] },
-        { name: "فصل ۹: منابع انرژی", lessons: ["منابع تجدیدپذیر", "منابع تجدیدناپذیر"] },
-        { name: "فصل ۱۰: گرما و بهینه‌سازی مصرف انرژی", lessons: ["گرما و دما", "انتقال گرما"] },
-        { name: "فصل ۱۱: یاخته و سازمان‌بندی آن", lessons: ["ساختار یاخته", "اجزای یاخته"] },
-        { name: "فصل ۱۲: سفره سلامت", lessons: ["مواد غذایی", "تغذیه سالم"] },
-        { name: "فصل ۱۳: سفر غذا", lessons: ["دستگاه گوارش", "گوارش مواد غذایی"] },
-        { name: "فصل ۱۴: گردش مواد", lessons: ["قلب و خون", "دستگاه گردش خون"] },
-        { name: "فصل ۱۵: تبادل با محیط", lessons: ["دستگاه تنفس", "دفع مواد زائد"] }
-      ]
-    },
-    "فارسی": {
-      chapters: [
-        { name: "ستایش و نیایش", lessons: ["ستایش", "نیایش"] },
-        { name: "فصل ۱: زیبایی آفرینش", lessons: ["درس‌های فصل اول"] },
-        { name: "فصل ۲: شکفتن", lessons: ["درس‌های فصل دوم"] },
-        { name: "فصل ۳: سبک زندگی", lessons: ["درس‌های فصل سوم"] },
-        { name: "فصل ۴: نام‌ها و یادها", lessons: ["درس‌های فصل چهارم"] },
-        { name: "فصل ۵: اسلام و انقلاب اسلامی", lessons: ["درس‌های فصل پنجم"] },
-        { name: "فصل ۶: ادبیات بومی", lessons: ["درس‌های فصل ششم"] },
-        { name: "فصل ۷: علم و عمل", lessons: ["درس‌های فصل هفتم"] }
-      ]
-    },
-    "مطالعات اجتماعی": {
-      chapters: [
-        { name: "فصل ۱: حقوق و مسئولیت‌های ما", lessons: ["حقوق و مسئولیت‌ها"] },
-        { name: "فصل ۲: قانون", lessons: ["قانون و مقررات"] },
-        { name: "فصل ۳: مقابله با حوادث", lessons: ["حوادث و ایمنی"] },
-        { name: "فصل ۴: تولید، توزیع و مصرف", lessons: ["نیازها و منابع", "تولید و مصرف"] },
-        { name: "فصل ۵: محیط زندگی خود را بشناسیم", lessons: ["محیط زندگی"] },
-        { name: "فصل ۶: از زیستگاه‌های ایران حفاظت کنیم", lessons: ["زیستگاه‌ها", "حفاظت از محیط زیست"] },
-        { name: "فصل ۷: جمعیت و منابع", lessons: ["جمعیت", "منابع طبیعی"] },
-        { name: "فصل ۸: گردشگری", lessons: ["جاذبه‌های گردشگری"] },
-        { name: "فصل ۹: سرزمین ما ایران", lessons: ["ویژگی‌های ایران"] },
-        { name: "فصل ۱۰: ایران، خانه ما", lessons: ["استان‌ها و نواحی ایران"] }
-      ]
-    },
-    "عربی": {
-      chapters: [
-        { name: "درس ۱", lessons: ["واژگان و ترجمه", "قواعد"] },
-        { name: "درس ۲", lessons: ["واژگان و ترجمه", "قواعد"] },
-        { name: "درس ۳", lessons: ["واژگان و ترجمه", "قواعد"] },
-        { name: "درس ۴", lessons: ["واژگان و ترجمه", "قواعد"] },
-        { name: "درس ۵", lessons: ["واژگان و ترجمه", "قواعد"] },
-        { name: "درس ۶", lessons: ["واژگان و ترجمه", "قواعد"] }
-      ]
-    },
-    "زبان انگلیسی": {
-      chapters: [
-        { name: "Lesson 1: My Name", lessons: ["Vocabulary", "Conversation", "Grammar"] },
-        { name: "Lesson 2: My Classmates", lessons: ["Vocabulary", "Conversation", "Grammar"] },
-        { name: "Lesson 3: My Age", lessons: ["Vocabulary", "Conversation", "Grammar"] },
-        { name: "Lesson 4: My Family", lessons: ["Vocabulary", "Conversation", "Grammar"] },
-        { name: "Lesson 5: My Appearance", lessons: ["Vocabulary", "Conversation", "Grammar"] },
-        { name: "Lesson 6: My House", lessons: ["Vocabulary", "Conversation", "Grammar"] }
-      ]
-    },
-    "قرآن": { chapters: [{ name: "درس‌های قرآن", lessons: ["روخوانی", "پیام قرآنی", "معنی آیات"] }] },
-    "پیام‌های آسمان": { chapters: Array.from({length: 12}, (_, i) => ({ name: `درس ${i+1}`, lessons: ["متن درس", "فعالیت‌ها", "پیام‌های قرآنی"] })) },
-    "کار و فناوری": { chapters: Array.from({length: 8}, (_, i) => ({ name: `پودمان ${i+1}`, lessons: ["دانش فنی", "مهارت عملی"] })) },
-    "تفکر و سبک زندگی": { chapters: Array.from({length: 12}, (_, i) => ({ name: `درس ${i+1}`, lessons: ["فعالیت", "گفت‌وگو و تفکر"] })) }
-  },
+const questions = [
 
-  "8": {
-    "ریاضی": {
-      chapters: [
-        { name: "فصل ۱: عددهای صحیح و گویا", lessons: ["عددهای صحیح", "عددهای گویا"] },
-        { name: "فصل ۲: عددهای اول", lessons: ["عددهای اول", "تجزیه و بخش‌پذیری"] },
-        { name: "فصل ۳: چندضلعی‌ها", lessons: ["چندضلعی‌ها", "تقارن", "زاویه‌های داخلی"] },
-        { name: "فصل ۴: جبر و معادله", lessons: ["عبارت‌های جبری", "معادله"] },
-        { name: "فصل ۵: بردار و مختصات", lessons: ["بردار", "مختصات"] },
-        { name: "فصل ۶: مثلث", lessons: ["رابطه‌های مثلث", "هم‌نهشتی"] },
-        { name: "فصل ۷: توان و جذر", lessons: ["توان", "جذر"] },
-        { name: "فصل ۸: آمار و احتمال", lessons: ["آمار", "احتمال"] },
-        { name: "فصل ۹: دایره", lessons: ["اجزای دایره", "زاویه‌های دایره"] }
-      ]
-    },
-    "علوم تجربی": {
-      chapters: [
-        { name: "فصل ۱: مخلوط و جداسازی مواد", lessons: ["مخلوط‌ها", "روش‌های جداسازی"] },
-        { name: "فصل ۲: تغییرهای شیمیایی در خدمت زندگی", lessons: ["تغییر شیمیایی", "واکنش‌ها"] },
-        { name: "فصل ۳: از درون اتم چه خبر", lessons: ["ساختار اتم", "ذرات سازنده"] },
-        { name: "فصل ۴: تنظیم عصبی", lessons: ["دستگاه عصبی", "مغز و نخاع"] },
-        { name: "فصل ۵: حس و حرکت", lessons: ["اندام‌های حسی", "اسکلت و ماهیچه"] },
-        { name: "فصل ۶: تنظیم هورمونی", lessons: ["غدد", "هورمون‌ها"] },
-        { name: "فصل ۷: الفبای زیست‌فناوری", lessons: ["زیست‌فناوری", "کاربردها"] },
-        { name: "فصل ۸: تولیدمثل در جانداران", lessons: ["تولیدمثل", "رشد و نمو"] },
-        { name: "فصل ۹: الکتریسیته", lessons: ["بار الکتریکی", "مدار الکتریکی"] },
-        { name: "فصل ۱۰: مغناطیس", lessons: ["آهنربا", "میدان مغناطیسی"] },
-        { name: "فصل ۱۱: کانی‌ها", lessons: ["ویژگی کانی‌ها", "کاربرد کانی‌ها"] },
-        { name: "فصل ۱۲: سنگ‌ها", lessons: ["انواع سنگ", "چرخه سنگ"] },
-        { name: "فصل ۱۳: هوازدگی", lessons: ["هوازدگی فیزیکی", "هوازدگی شیمیایی"] },
-        { name: "فصل ۱۴: نور و ویژگی‌های آن", lessons: ["بازتاب نور", "شکست نور"] },
-        { name: "فصل ۱۵: شکست نور", lessons: ["عدسی‌ها", "کاربرد شکست نور"] }
-      ]
-    },
-    "فارسی": {
-      chapters: [
-        { name: "فصل ۱: زیبایی آفرینش", lessons: ["درس‌های فصل اول"] },
-        { name: "فصل ۲: شکفتن", lessons: ["درس‌های فصل دوم"] },
-        { name: "فصل ۳: سبک زندگی", lessons: ["درس‌های فصل سوم"] },
-        { name: "فصل ۴: نام‌ها و یادها", lessons: ["درس‌های فصل چهارم"] },
-        { name: "فصل ۵: اسلام و انقلاب اسلامی", lessons: ["درس‌های فصل پنجم"] },
-        { name: "فصل ۶: ادبیات بومی", lessons: ["درس‌های فصل ششم"] },
-        { name: "فصل ۷: علم و عمل", lessons: ["درس‌های فصل هفتم"] }
-      ]
-    },
-    "مطالعات اجتماعی": {
-      chapters: Array.from({length: 12}, (_, i) => ({ name: `فصل ${i+1}`, lessons: ["درس اول", "درس دوم", "درس سوم"] }))
-    },
-    "عربی": {
-      chapters: Array.from({length: 10}, (_, i) => ({ name: `درس ${i+1}`, lessons: ["واژگان", "ترجمه", "قواعد"] }))
-    },
-    "زبان انگلیسی": {
-      chapters: Array.from({length: 7}, (_, i) => ({ name: `Lesson ${i+1}`, lessons: ["Vocabulary", "Conversation", "Grammar"] }))
-    },
-    "قرآن": { chapters: Array.from({length: 10}, (_, i) => ({ name: `درس ${i+1}`, lessons: ["روخوانی", "پیام قرآنی"] })) },
-    "پیام‌های آسمان": { chapters: Array.from({length: 12}, (_, i) => ({ name: `درس ${i+1}`, lessons: ["متن درس", "فعالیت‌ها"] })) },
-    "کار و فناوری": { chapters: Array.from({length: 8}, (_, i) => ({ name: `پودمان ${i+1}`, lessons: ["دانش فنی", "مهارت عملی"] })) },
-    "تفکر و سبک زندگی": { chapters: Array.from({length: 12}, (_, i) => ({ name: `درس ${i+1}`, lessons: ["فعالیت", "گفت‌وگو"] })) }
-  },
+/* پایه هفتم */
 
-  "9": {
-    "ریاضی": {
-      chapters: [
-        { name: "فصل ۱: مجموعه‌ها", lessons: ["معرفی مجموعه", "اجتماع و اشتراک"] },
-        { name: "فصل ۲: عددهای حقیقی", lessons: ["عددهای گویا", "عددهای گنگ", "عددهای حقیقی"] },
-        { name: "فصل ۳: استدلال و اثبات در هندسه", lessons: ["استدلال", "اثبات هندسی"] },
-        { name: "فصل ۴: توان و ریشه", lessons: ["توان صحیح", "ریشه‌گیری"] },
-        { name: "فصل ۵: عبارت‌های جبری", lessons: ["اتحادها", "تجزیه عبارت‌ها"] },
-        { name: "فصل ۶: خط و معادله‌های خطی", lessons: ["معادله خط", "شیب خط"] },
-        { name: "فصل ۷: عبارت‌های گویا", lessons: ["عبارت گویا", "ساده‌کردن عبارت‌ها"] },
-        { name: "فصل ۸: حجم و مساحت", lessons: ["حجم اجسام", "مساحت سطح"] }
-      ]
-    },
-    "علوم تجربی": {
-      chapters: [
-        { name: "فصل ۱: مواد و نقش آنها در زندگی", lessons: ["مواد و ویژگی‌ها", "کاربرد مواد"] },
-        { name: "فصل ۲: رفتار اتم‌ها با یکدیگر", lessons: ["پیوند شیمیایی", "ترکیب‌ها"] },
-        { name: "فصل ۳: به دنبال محیطی بهتر برای زندگی", lessons: ["چرخه مواد", "محیط زیست"] },
-        { name: "فصل ۴: حرکت چیست", lessons: ["مسافت و جابه‌جایی", "سرعت"] },
-        { name: "فصل ۵: نیرو", lessons: ["انواع نیرو", "قانون‌های نیوتن"] },
-        { name: "فصل ۶: زمین‌ساخت ورقه‌ای", lessons: ["ورقه‌های زمین", "حرکت ورقه‌ها"] },
-        { name: "فصل ۷: آثاری از گذشته زمین", lessons: ["فسیل‌ها", "سن زمین"] },
-        { name: "فصل ۸: فشار و آثار آن", lessons: ["فشار", "فشار در مایعات"] },
-        { name: "فصل ۹: ماشین‌ها", lessons: ["ماشین ساده", "مزیت مکانیکی"] },
-        { name: "فصل ۱۰: نگاهی به فضا", lessons: ["منظومه شمسی", "ستارگان"] },
-        { name: "فصل ۱۱: گوناگونی جانداران", lessons: ["طبقه‌بندی جانداران", "گروه‌های جانداران"] },
-        { name: "فصل ۱۲: دنیای گیاهان", lessons: ["ساختار گیاه", "تولیدمثل گیاهان"] },
-        { name: "فصل ۱۳: جانوران بی‌مهره", lessons: ["گروه‌های بی‌مهرگان"] },
-        { name: "فصل ۱۴: جانوران مهره‌دار", lessons: ["گروه‌های مهره‌داران"] },
-        { name: "فصل ۱۵: با هم زیستن", lessons: ["روابط جانداران", "بوم‌سازگان"] }
-      ]
-    },
-    "فارسی": {
-      chapters: [
-        { name: "فصل ۱: زیبایی آفرینش", lessons: ["درس‌های فصل اول"] },
-        { name: "فصل ۲: شکفتن", lessons: ["درس‌های فصل دوم"] },
-        { name: "فصل ۳: سبک زندگی", lessons: ["درس‌های فصل سوم"] },
-        { name: "فصل ۴: نام‌ها و یادها", lessons: ["درس‌های فصل چهارم"] },
-        { name: "فصل ۵: اسلام و انقلاب اسلامی", lessons: ["درس‌های فصل پنجم"] },
-        { name: "فصل ۶: ادبیات بومی", lessons: ["درس‌های فصل ششم"] },
-        { name: "فصل ۷: علم و عمل", lessons: ["درس‌های فصل هفتم"] }
-      ]
-    },
-    "مطالعات اجتماعی": {
-      chapters: Array.from({length: 12}, (_, i) => ({ name: `فصل ${i+1}`, lessons: ["درس اول", "درس دوم", "درس سوم"] }))
-    },
-    "عربی": {
-      chapters: Array.from({length: 10}, (_, i) => ({ name: `درس ${i+1}`, lessons: ["واژگان", "ترجمه", "قواعد"] }))
-    },
-    "زبان انگلیسی": {
-      chapters: Array.from({length: 6}, (_, i) => ({ name: `Lesson ${i+1}`, lessons: ["Vocabulary", "Conversation", "Grammar"] }))
-    },
-    "قرآن": { chapters: Array.from({length: 10}, (_, i) => ({ name: `درس ${i+1}`, lessons: ["روخوانی", "پیام قرآنی"] })) },
-    "پیام‌های آسمان": { chapters: Array.from({length: 12}, (_, i) => ({ name: `درس ${i+1}`, lessons: ["متن درس", "فعالیت‌ها"] })) },
-    "کار و فناوری": { chapters: Array.from({length: 8}, (_, i) => ({ name: `پودمان ${i+1}`, lessons: ["دانش فنی", "مهارت عملی"] })) },
-    "آمادگی دفاعی": { chapters: Array.from({length: 12}, (_, i) => ({ name: `درس ${i+1}`, lessons: ["متن درس", "فعالیت‌ها"] })) }
-  }
-};
+{
+grade:"هفتم", subject:"ریاضی", chapter:"فصل ۱: راهبردهای حل مسئله",
+type:"تستی", difficulty:"آسان",
+question:"کدام گزینه یک عدد صحیح مثبت است؟",
+options:["−۵","۰","۷","−۲"],
+answer:"گزینه ۳: ۷",
+explanation:"عدد ۷ بزرگ‌تر از صفر است و یک عدد صحیح مثبت محسوب می‌شود."
+},
+{
+grade:"هفتم", subject:"ریاضی", chapter:"فصل ۲: عددهای صحیح",
+type:"تستی", difficulty:"متوسط",
+question:"حاصل ۸ + (−۳) کدام است؟",
+options:["۱۱","۵","−۵","−۱۱"],
+answer:"گزینه ۲: ۵",
+explanation:"وقتی دو عدد با علامت مخالف جمع می‌شوند، قدرمطلق‌ها را کم می‌کنیم و علامت عدد بزرگ‌تر را می‌گذاریم."
+},
+{
+grade:"هفتم", subject:"علوم تجربی", chapter:"فصل ۱: تجربه و تفکر",
+type:"تشریحی", difficulty:"آسان",
+question:"چرا مشاهده در علوم اهمیت دارد؟",
+answer:"مشاهده به ما کمک می‌کند پدیده‌ها را دقیق بررسی کنیم و برای پرسش‌های علمی پاسخ پیدا کنیم.",
+explanation:"مشاهده یکی از راه‌های جمع‌آوری اطلاعات در روش علمی است."
+},
+{
+grade:"هفتم", subject:"علوم تجربی", chapter:"فصل ۲: اندازه‌گیری در علوم",
+type:"جای‌خالی", difficulty:"آسان",
+question:"واحد اصلی اندازه‌گیری طول در دستگاه SI، .......... است.",
+answer:"متر",
+explanation:"متر واحد اصلی اندازه‌گیری طول در دستگاه SI است."
+},
+{
+grade:"هفتم", subject:"فارسی", chapter:"فصل ۱: زیبایی آفرینش",
+type:"تستی", difficulty:"آسان",
+question:"کدام گزینه از ویژگی‌های یک نوشته توصیفی است؟",
+options:["بیان ویژگی‌های یک موضوع","فقط نوشتن عددها","حل یک معادله","ارائه فرمول شیمیایی"],
+answer:"گزینه ۱: بیان ویژگی‌های یک موضوع",
+explanation:"در نوشته توصیفی، ویژگی‌ها و خصوصیات موضوع بیان می‌شوند."
+},
+{
+grade:"هفتم", subject:"مطالعات اجتماعی", chapter:"فصل ۱: من حق دارم",
+type:"درست/نادرست", difficulty:"آسان",
+question:"هر فرد در جامعه علاوه بر حقوق، مسئولیت‌هایی نیز دارد.",
+answer:"درست",
+explanation:"حقوق و مسئولیت‌ها در زندگی اجتماعی در کنار یکدیگر قرار دارند."
+},
 
-const questionBank = [
-  {
-    grade: "7", subject: "ریاضی",
-    chapter: "فصل ۲: عددهای صحیح",
-    lesson: "معرفی عددهای صحیح",
-    type: "تستی", difficulty: "آسان",
-    question: "کدام عدد از همه بزرگ‌تر است؟",
-    options: ["-۵", "-۲", "۰", "-۸"],
-    answer: "۰",
-    explanation: "صفر از تمام عددهای منفی بزرگ‌تر است."
-  },
-  {
-    grade: "7", subject: "ریاضی",
-    chapter: "فصل ۳: جبر و معادله",
-    lesson: "معادله",
-    type: "تشریحی", difficulty: "متوسط",
-    question: "معادلهٔ ۳x + ۲ = ۱۱ را حل کنید.",
-    answer: "x = ۳",
-    explanation: "ابتدا ۲ را از دو طرف کم می‌کنیم؛ سپس دو طرف را بر ۳ تقسیم می‌کنیم."
-  },
-  {
-    grade: "7", subject: "علوم تجربی",
-    chapter: "فصل ۸: انرژی و تبدیل‌های آن",
-    lesson: "انواع انرژی",
-    type: "جای‌خالی", difficulty: "آسان",
-    question: "انرژی ذخیره‌شده در مواد غذایی نوعی انرژی .......... است.",
-    answer: "شیمیایی",
-    explanation: "مواد غذایی انرژی شیمیایی ذخیره‌شده دارند."
-  },
-  {
-    grade: "7", subject: "علوم تجربی",
-    chapter: "فصل ۱۱: یاخته و سازمان‌بندی آن",
-    lesson: "ساختار یاخته",
-    type: "درست/نادرست", difficulty: "آسان",
-    question: "همهٔ جانداران از یاخته ساخته شده‌اند.",
-    answer: "درست",
-    explanation: "یاخته واحد ساختار و عملکرد جانداران است."
-  },
-  {
-    grade: "8", subject: "ریاضی",
-    chapter: "فصل ۱: عددهای صحیح و گویا",
-    lesson: "عددهای گویا",
-    type: "تستی", difficulty: "متوسط",
-    question: "حاصل ۱/۲ + ۱/۴ کدام است؟",
-    options: ["۱/۶", "۳/۴", "۲/۶", "۱/۸"],
-    answer: "۳/۴",
-    explanation: "۱/۲ برابر ۲/۴ است؛ پس ۲/۴ + ۱/۴ = ۳/۴."
-  },
-  {
-    grade: "8", subject: "علوم تجربی",
-    chapter: "فصل ۹: الکتریسیته",
-    lesson: "مدار الکتریکی",
-    type: "تشریحی", difficulty: "متوسط",
-    question: "برای روشن شدن یک لامپ در مدار ساده چه چیزهایی لازم است؟",
-    answer: "باتری، لامپ، سیم رابط و مسیر بسته",
-    explanation: "برای عبور جریان الکتریکی باید مدار کامل و بسته باشد."
-  },
-  {
-    grade: "8", subject: "علوم تجربی",
-    chapter: "فصل ۱۴: نور و ویژگی‌های آن",
-    lesson: "بازتاب نور",
-    type: "درست/نادرست", difficulty: "آسان",
-    question: "زاویهٔ تابش با زاویهٔ بازتاب برابر است.",
-    answer: "درست",
-    explanation: "این موضوع یکی از قانون‌های بازتاب نور است."
-  },
-  {
-    grade: "9", subject: "ریاضی",
-    chapter: "فصل ۱: مجموعه‌ها",
-    lesson: "اجتماع و اشتراک",
-    type: "تستی", difficulty: "متوسط",
-    question: "اگر A={۱،۲،۳} و B={۳،۴} باشد، اشتراک دو مجموعه چیست؟",
-    options: ["{۱،۲}", "{۳}", "{۱،۲،۳،۴}", "{۴}"],
-    answer: "{۳}",
-    explanation: "اشتراک شامل عضوهای مشترک دو مجموعه است."
-  },
-  {
-    grade: "9", subject: "ریاضی",
-    chapter: "فصل ۶: خط و معادله‌های خطی",
-    lesson: "معادله خط",
-    type: "جای‌خالی", difficulty: "آسان",
-    question: "در معادلهٔ y = 2x + 3، ضریب x برابر .......... است.",
-    answer: "۲",
-    explanation: "عدد کنار x ضریب آن است."
-  },
-  {
-    grade: "9", subject: "علوم تجربی",
-    chapter: "فصل ۴: حرکت چیست",
-    lesson: "سرعت",
-    type: "تشریحی", difficulty: "متوسط",
-    question: "اگر جسمی در ۵ ثانیه ۲۰ متر حرکت کند، تندی متوسط آن چقدر است؟",
-    answer: "۴ متر بر ثانیه",
-    explanation: "تندی متوسط = مسافت تقسیم بر زمان؛ ۲۰ ÷ ۵ = ۴."
-  },
-  {
-    grade: "9", subject: "علوم تجربی",
-    chapter: "فصل ۸: فشار و آثار آن",
-    lesson: "فشار",
-    type: "درست/نادرست", difficulty: "آسان",
-    question: "با افزایش سطح تماس، در صورت ثابت بودن نیرو، فشار کاهش می‌یابد.",
-    answer: "درست",
-    explanation: "فشار برابر نیرو تقسیم بر سطح تماس است."
-  }
-];
+/* پایه هشتم */
 
-const $ = id => document.getElementById(id);
+{
+grade:"هشتم", subject:"ریاضی", chapter:"فصل ۱: عددهای صحیح و گویا",
+type:"تستی", difficulty:"آسان",
+question:"کدام کسر با ۱/۲ برابر است؟",
+options:["۲/۴","۳/۴","۱/۳","۴/۵"],
+answer:"گزینه ۱: ۲/۴",
+explanation:"با ساده کردن کسر ۲/۴، به ۱/۲ می‌رسیم."
+},
+{
+grade:"هشتم", subject:"ریاضی", chapter:"فصل ۲: عددهای اول",
+type:"تستی", difficulty:"متوسط",
+question:"کدام عدد اول است؟",
+options:["۹","۱۵","۱۷","۲۱"],
+answer:"گزینه ۳: ۱۷",
+explanation:"عدد ۱۷ فقط بر ۱ و خودش بخش‌پذیر است."
+},
+{
+grade:"هشتم", subject:"علوم تجربی", chapter:"فصل ۱: مخلوط و جداسازی مواد",
+type:"تشریحی", difficulty:"متوسط",
+question:"برای جدا کردن شن از آب از چه روشی می‌توان استفاده کرد؟",
+answer:"از روش صاف کردن یا فیلتراسیون.",
+explanation:"ذرات شن در صافی باقی می‌مانند و آب از آن عبور می‌کند."
+},
+{
+grade:"هشتم", subject:"علوم تجربی", chapter:"فصل ۲: تغییرهای شیمیایی در خدمت زندگی",
+type:"درست/نادرست", difficulty:"آسان",
+question:"در تغییر شیمیایی ممکن است ماده‌های جدیدی به وجود بیایند.",
+answer:"درست",
+explanation:"تشکیل مواد جدید یکی از نشانه‌های تغییر شیمیایی است."
+},
+{
+grade:"هشتم", subject:"فارسی", chapter:"فصل ۱: پیش از این‌ها",
+type:"تشریحی", difficulty:"متوسط",
+question:"منظور از مفهوم کلی یک شعر چیست؟",
+answer:"پیام یا اندیشه اصلی شاعر که از مجموع بیت‌ها و فضای شعر برداشت می‌شود.",
+explanation:"برای دریافت مفهوم کلی باید به ارتباط معنایی بخش‌های مختلف شعر توجه کرد."
+},
+{
+grade:"هشتم", subject:"مطالعات اجتماعی", chapter:"فصل ۱: تعاون",
+type:"جای‌خالی", difficulty:"آسان",
+question:"همکاری افراد برای رسیدن به یک هدف مشترک را .......... می‌نامند.",
+answer:"تعاون",
+explanation:"تعاون به معنی همکاری و یاری رساندن به یکدیگر است."
+},
 
-const grade = $("grade");
-const subject = $("subject");
-const chapter = $("chapter");
-const lesson = $("lesson");
-const type = $("type");
-const difficulty = $("difficulty");
-const search = $("search");
+/* پایه نهم */
 
-let currentQuestions = [];
+{
+grade:"نهم", subject:"ریاضی", chapter:"فصل ۱: مجموعه‌ها",
+type:"تستی", difficulty:"آسان",
+question:"اگر A={۱،۲،۳} باشد، کدام گزینه عضو مجموعه A است؟",
+options:["۴","۲","۵","۷"],
+answer:"گزینه ۲: ۲",
+explanation:"عدد ۲ یکی از اعضای مجموعه A است."
+},
+{
+grade:"نهم", subject:"ریاضی", chapter:"فصل ۲: عددهای حقیقی",
+type:"تستی", difficulty:"متوسط",
+question:"کدام عدد گنگ است؟",
+options:["۱/۲","۰/۲۵","√۲","۳"],
+answer:"گزینه ۳: √۲",
+explanation:"ریشه دوم عدد ۲ عددی گنگ است و نمی‌توان آن را به صورت کسر دو عدد صحیح نوشت."
+},
+{
+grade:"نهم", subject:"علوم تجربی", chapter:"فصل ۱: مواد و نقش آنها در زندگی",
+type:"تشریحی", difficulty:"متوسط",
+question:"چرا شناخت ویژگی‌های مواد در انتخاب و استفاده از آن‌ها اهمیت دارد؟",
+answer:"زیرا ویژگی‌های مواد تعیین می‌کنند که هر ماده برای چه کاربردی مناسب‌تر است.",
+explanation:"برای مثال، رسانایی، استحکام و انعطاف‌پذیری در انتخاب مواد اهمیت دارند."
+},
+{
+grade:"نهم", subject:"علوم تجربی", chapter:"فصل ۲: رفتار اتم‌ها با یکدیگر",
+type:"جای‌خالی", difficulty:"آسان",
+question:"پیوندی که در آن اتم‌ها الکترون‌های خود را به اشتراک می‌گذارند، پیوند .......... نام دارد.",
+answer:"کووالانسی",
+explanation:"در پیوند کووالانسی، اتم‌ها یک یا چند جفت الکترون را به اشتراک می‌گذارند."
+},
+{
+grade:"نهم", subject:"فارسی", chapter:"فصل ۱: آفرینش همه تنبیه خداوند دل است",
+type:"تستی", difficulty:"متوسط",
+question:"برای درک بهتر مفهوم یک متن ادبی، توجه به چه چیزی اهمیت دارد؟",
+options:["فقط تعداد سطرها","معنی واژه‌ها و ارتباط جمله‌ها","فقط نشانه‌های نگارشی","فقط نام نویسنده"],
+answer:"گزینه ۲: معنی واژه‌ها و ارتباط جمله‌ها",
+explanation:"درک مفهوم متن به شناخت واژه‌ها و ارتباط معنایی جمله‌ها وابسته است."
+},
+{
+grade:"نهم", subject:"مطالعات اجتماعی", chapter:"فصل ۱: سیاره ما، زمین",
+type:"درست/نادرست", difficulty:"آسان",
+question:"زمین یکی از سیاره‌های منظومه شمسی است.",
+answer:"درست",
+explanation:"زمین سومین سیاره از خورشید در منظومه شمسی است."
+},
 
-function fillSelect(element, values, placeholder) {
-  element.innerHTML =
-    `<option value="">${placeholder}</option>` +
-    values.map(v => `<option value="${v}">${v}</option>`).join("");
+/* سؤال‌های بیشتر برای تمرین */
+
+{
+grade:"هفتم", subject:"ریاضی", chapter:"فصل ۳: جبر و معادله",
+type:"تستی", difficulty:"متوسط",
+question:"اگر x=۴ باشد، حاصل ۲x+۳ چیست؟",
+options:["۷","۸","۱۱","۱۲"],
+answer:"گزینه ۳: ۱۱",
+explanation:"با جای‌گذاری عدد ۴ داریم: ۲×۴+۳=۱۱."
+},
+{
+grade:"هشتم", subject:"ریاضی", chapter:"فصل ۳: چندضلعی‌ها",
+type:"جای‌خالی", difficulty:"آسان",
+question:"مجموع زاویه‌های داخلی یک مثلث برابر با .......... درجه است.",
+answer:"۱۸۰",
+explanation:"مجموع زاویه‌های داخلی هر مثلث ۱۸۰ درجه است."
+},
+{
+grade:"نهم", subject:"ریاضی", chapter:"فصل ۳: استدلال و اثبات در هندسه",
+type:"تشریحی", difficulty:"متوسط",
+question:"چرا برای اثبات یک گزاره ریاضی باید از دلیل منطقی استفاده کنیم؟",
+answer:"زیرا اثبات باید نشان دهد که گزاره بر اساس تعریف‌ها، اصول و نتیجه‌های پذیرفته‌شده درست است.",
+explanation:"در ریاضیات، نتیجه‌گیری باید بر پایه استدلال منطقی باشد."
 }
 
-function getSubjects(g) {
-  return Object.keys(curriculum[g] || {});
+];
+</script>
+
+<script>
+const gradeFilter = document.getElementById("gradeFilter");
+const subjectFilter = document.getElementById("subjectFilter");
+const chapterFilter = document.getElementById("chapterFilter");
+const typeFilter = document.getElementById("typeFilter");
+const difficultyFilter = document.getElementById("difficultyFilter");
+const searchInput = document.getElementById("searchInput");
+const questionList = document.getElementById("questionList");
+
+function toPersianNumber(number) {
+  return Number(number).toLocaleString("fa-IR");
 }
 
 function updateSubjects() {
-  const g = grade.value;
-  fillSelect(subject, getSubjects(g), "همهٔ کتاب‌ها");
+  const grade = gradeFilter.value;
+  const oldValue = subjectFilter.value;
+
+  const subjects = [...new Set(
+    questions
+      .filter(q => !grade || q.grade === grade)
+      .map(q => q.subject)
+  )];
+
+  subjectFilter.innerHTML =
+    '<option value="">همه کتاب‌ها</option>';
+
+  subjects.forEach(subject => {
+    const option = document.createElement("option");
+    option.value = subject;
+    option.textContent = subject;
+    subjectFilter.appendChild(option);
+  });
+
+  if (subjects.includes(oldValue)) {
+    subjectFilter.value = oldValue;
+  }
+
   updateChapters();
 }
 
 function updateChapters() {
-  const g = grade.value;
-  const s = subject.value;
-  const data = curriculum[g]?.[s]?.chapters || [];
-  fillSelect(chapter, data.map(c => c.name), "همهٔ فصل‌ها");
-  updateLessons();
+  const grade = gradeFilter.value;
+  const subject = subjectFilter.value;
+  const oldValue = chapterFilter.value;
+
+  const chapters = [...new Set(
+    questions
+      .filter(q =>
+        (!grade || q.grade === grade) &&
+        (!subject || q.subject === subject)
+      )
+      .map(q => q.chapter)
+  )];
+
+  chapterFilter.innerHTML =
+    '<option value="">همه فصل‌ها</option>';
+
+  chapters.forEach(chapter => {
+    const option = document.createElement("option");
+    option.value = chapter;
+    option.textContent = chapter;
+    chapterFilter.appendChild(option);
+  });
+
+  if (chapters.includes(oldValue)) {
+    chapterFilter.value = oldValue;
+  }
+
+  renderQuestions();
 }
 
-function updateLessons() {
-  const g = grade.value;
-  const s = subject.value;
-  const ch = chapter.value;
-  const data = curriculum[g]?.[s]?.chapters || [];
-  const selected = data.find(c => c.name === ch);
-  const lessons = selected ? selected.lessons : data.flatMap(c => c.lessons);
-  fillSelect(lesson, [...new Set(lessons)], "همهٔ درس‌ها");
-}
+function getFilteredQuestions() {
+  const grade = gradeFilter.value;
+  const subject = subjectFilter.value;
+  const chapter = chapterFilter.value;
+  const type = typeFilter.value;
+  const difficulty = difficultyFilter.value;
+  const search = searchInput.value.trim().toLowerCase();
 
-function normalizeText(value) {
-  return String(value || "")
-    .replace(/ي/g, "ی")
-    .replace(/ك/g, "ک")
-    .replace(/\s+/g, " ")
-    .trim()
-    .toLowerCase();
-}
+  return questions.filter(q => {
+    const matchesGrade = !grade || q.grade === grade;
+    const matchesSubject = !subject || q.subject === subject;
+    const matchesChapter = !chapter || q.chapter === chapter;
+    const matchesType = !type || q.type === type;
+    const matchesDifficulty =
+      !difficulty || q.difficulty === difficulty;
 
-function filterQuestions() {
-  const g = grade.value;
-  const s = subject.value;
-  const ch = chapter.value;
-  const l = lesson.value;
-  const t = type.value;
-  const d = difficulty.value;
-  const q = normalizeText(search.value);
+    const searchableText = (
+      q.question + " " +
+      q.subject + " " +
+      q.chapter + " " +
+      q.answer
+    ).toLowerCase();
 
-  return questionBank.filter(item => {
-    const searchable = normalizeText(
-      item.question + " " + item.subject + " " +
-      item.chapter + " " + item.lesson
-    );
+    const matchesSearch =
+      !search || searchableText.includes(search);
 
-    return (!g || item.grade === g) &&
-      (!s || item.subject === s) &&
-      (!ch || item.chapter === ch) &&
-      (!l || item.lesson === l) &&
-      (!t || item.type === t) &&
-      (!d || item.difficulty === d) &&
-      (!q || searchable.includes(q));
+    return matchesGrade &&
+      matchesSubject &&
+      matchesChapter &&
+      matchesType &&
+      matchesDifficulty &&
+      matchesSearch;
   });
 }
 
 function renderQuestions() {
-  currentQuestions = filterQuestions();
+  const filtered = getFilteredQuestions();
 
-  $("questions").innerHTML = "";
+  document.getElementById("totalCount").textContent =
+    toPersianNumber(questions.length);
 
-  $("resultCount").textContent =
-    `${currentQuestions.length} سؤال پیدا شد`;
+  document.getElementById("shownCount").textContent =
+    toPersianNumber(filtered.length);
 
-  $("count").textContent = currentQuestions.length;
+  questionList.innerHTML = "";
 
-  if (currentQuestions.length === 0) {
-    $("questions").innerHTML =
-      `<div class="empty">
-        <h3>سؤالی پیدا نشد!</h3>
-        <p>فیلترها را تغییر بده یا عبارت دیگری جست‌وجو کن.</p>
-      </div>`;
+  if (filtered.length === 0) {
+    questionList.innerHTML =
+      '<div class="empty">سؤالی با این مشخصات پیدا نشد. فیلترها را تغییر بده.</div>';
     return;
   }
 
-  currentQuestions.forEach((item, index) => {
+  filtered.forEach((q, index) => {
     const card = document.createElement("article");
     card.className = "question-card";
 
-    const optionsHTML = item.options
-      ? `<div class="options">
-          ${item.options.map((option, i) =>
-            `<button class="option" data-option="${i}">
-              ${option}
-            </button>`
-          ).join("")}
-        </div>`
-      : "";
+    const difficultyClass =
+      q.difficulty === "آسان" ? "easy" :
+      q.difficulty === "متوسط" ? "medium" : "hard";
 
-    card.innerHTML = `
-      <div class="question-meta">
-        <span>${item.subject}</span>
-        <span>${item.chapter}</span>
-        <span>${item.type}</span>
-        <span>${item.difficulty}</span>
-      </div>
+    const top = document.createElement("div");
+    top.className = "question-top";
 
-      <h3>${index + 1}. ${item.question}</h3>
-
-      ${optionsHTML}
-
-      <button class="answer-btn">نمایش پاسخ و توضیح</button>
-
-      <div class="answer-box" hidden>
-        <strong>پاسخ:</strong>
-        <p>${item.answer}</p>
-        <strong>توضیح:</strong>
-        <p>${item.explanation}</p>
-      </div>
-    `;
-
-    const answerButton = card.querySelector(".answer-btn");
-    const answerBox = card.querySelector(".answer-box");
-
-    answerButton.addEventListener("click", () => {
-      answerBox.hidden = !answerBox.hidden;
-      answerButton.textContent = answerBox.hidden
-        ? "نمایش پاسخ و توضیح"
-        : "بستن پاسخ";
+    [
+      "پایه " + q.grade,
+      q.subject,
+      q.chapter,
+      q.type,
+      q.difficulty
+    ].forEach((tagText, i) => {
+      const tag = document.createElement("span");
+      tag.className = "tag" +
+        (i === 4 ? " " + difficultyClass : "");
+      tag.textContent = tagText;
+      top.appendChild(tag);
     });
 
-    if (item.options) {
-      card.querySelectorAll(".option").forEach(button => {
-        button.addEventListener("click", () => {
-          card.querySelectorAll(".option").forEach(b => {
-            b.classList.remove("selected", "correct", "wrong");
-          });
+    const title = document.createElement("div");
+    title.className = "question-text";
+    title.textContent =
+      toPersianNumber(index + 1) + ". " + q.question;
 
-          button.classList.add("selected");
+    card.appendChild(top);
+    card.appendChild(title);
 
-          const chosen = item.options[Number(button.dataset.option)];
+    if (q.options && q.options.length) {
+      const options = document.createElement("div");
+      options.className = "options";
 
-          if (chosen === item.answer) {
-            button.classList.add("correct");
-          } else {
-            button.classList.add("wrong");
-            const correctIndex = item.options.indexOf(item.answer);
-            const correctButton =
-              card.querySelectorAll(".option")[correctIndex];
-
-            if (correctButton) correctButton.classList.add("correct");
-          }
-        });
+      q.options.forEach((option, i) => {
+        const optionElement = document.createElement("div");
+        optionElement.className = "option";
+        optionElement.textContent =
+          toPersianNumber(i + 1) + ") " + option;
+        options.appendChild(optionElement);
       });
+
+      card.appendChild(options);
     }
 
-    $("questions").appendChild(card);
+    const answerButton = document.createElement("button");
+    answerButton.className = "show-answer";
+    answerButton.textContent = "نمایش پاسخ و توضیح";
+
+    const answerArea = document.createElement("div");
+    answerArea.className = "answer-area";
+
+    const answerTitle = document.createElement("strong");
+    answerTitle.textContent = "پاسخ: ";
+
+    const answerText = document.createElement("span");
+    answerText.textContent = q.answer || "پاسخی ثبت نشده است.";
+
+    const explanation = document.createElement("p");
+    explanation.textContent =
+      "توضیح: " + (q.explanation || "توضیحی ثبت نشده است.");
+
+    answerArea.appendChild(answerTitle);
+    answerArea.appendChild(answerText);
+    answerArea.appendChild(explanation);
+
+    answerButton.addEventListener("click", () => {
+      answerArea.classList.toggle("visible");
+
+      answerButton.textContent =
+        answerArea.classList.contains("visible")
+          ? "بستن پاسخ"
+          : "نمایش پاسخ و توضیح";
+    });
+
+    card.appendChild(answerButton);
+    card.appendChild(answerArea);
+
+    questionList.appendChild(card);
   });
 }
 
-function resetFilters() {
-  grade.value = "7";
+// تغییر پایه
+gradeFilter.addEventListener("change", () => {
+  subjectFilter.value = "";
+  chapterFilter.value = "";
   updateSubjects();
+});
 
-  subject.value = "";
+// تغییر کتاب
+subjectFilter.addEventListener("change", () => {
+  chapterFilter.value = "";
   updateChapters();
-
-  chapter.value = "";
-  updateLessons();
-
-  lesson.value = "";
-  type.value = "";
-  difficulty.value = "";
-  search.value = "";
-
-  renderQuestions();
-}
-
-grade.addEventListener("change", () => {
-  updateSubjects();
-  renderQuestions();
 });
 
-subject.addEventListener("change", () => {
-  updateChapters();
-  renderQuestions();
-});
+// تغییر سایر فیلترها
+chapterFilter.addEventListener("change", renderQuestions);
+typeFilter.addEventListener("change", renderQuestions);
+difficultyFilter.addEventListener("change", renderQuestions);
 
-chapter.addEventListener("change", () => {
-  updateLessons();
-  renderQuestions();
-});
+// جست‌وجو
+searchInput.addEventListener("input", renderQuestions);
 
-lesson.addEventListener("change", renderQuestions);
-type.addEventListener("change", renderQuestions);
-difficulty.addEventListener("change", renderQuestions);
+document.getElementById("searchBtn")
+  .addEventListener("click", renderQuestions);
 
-$("apply").addEventListener("click", renderQuestions);
-$("reset").addEventListener("click", resetFilters);
-$("searchBtn").addEventListener("click", renderQuestions);
+// پاک کردن همه فیلترها
+document.getElementById("resetBtn")
+  .addEventListener("click", () => {
+    gradeFilter.value = "";
+    subjectFilter.value = "";
+    chapterFilter.value = "";
+    typeFilter.value = "";
+    difficultyFilter.value = "";
+    searchInput.value = "";
 
-search.addEventListener("keydown", event => {
-  if (event.key === "Enter") renderQuestions();
-});
+    updateSubjects();
+  });
 
-grade.value = "7";
+// شروع سایت
 updateSubjects();
 renderQuestions();
 
 </script>
- .site-banner {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 360px;
-  object-fit: cover;
-  border-radius: 18px;
-  margin: 20px auto;
-  box-shadow: 0 8px 30px rgba(120, 40, 255, 0.3);
-}
- </script>
 </body>
- <img src="banner.png" alt="بانک سؤال هوشمند" class="site-banner">
-
 </html>
