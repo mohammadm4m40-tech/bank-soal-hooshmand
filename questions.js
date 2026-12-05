@@ -10,7 +10,7 @@ window.questionBank = [
   options:["خط‌کش","ترازو","دماسنج","زمان‌سنج"],
   answer:"گزینه ۲: ترازو",
   explanation:"ترازو وسیله‌ای برای اندازه‌گیری جرم اجسام است."
-}
+},
 {
 grade:"هفتم", subject:"ریاضی", chapter:"عددهای صحیح",
 type:"تستی", difficulty:"آسان",
