@@ -594,14 +594,16 @@ function updateChapters() {
   const subject = subjectFilter.value;
   const oldValue = chapterFilter.value;
 
-  const chapters = [...new Set(
-    questions
-      .filter(q =>
-        (!grade || q.grade === grade) &&
-        (!subject || q.subject === subject)
-      )
-      .map(q => q.chapter)
-  )];
+ const chapters = [...new Set(
+  questions
+    .filter(q =>
+      q &&
+      q.chapter &&
+      (!grade || q.grade === grade) &&
+      (!subject || q.subject === subject)
+    )
+    .map(q => q.chapter)
+)];
 
   chapterFilter.innerHTML =
     '<option value="">همه فصل‌ها</option>';
