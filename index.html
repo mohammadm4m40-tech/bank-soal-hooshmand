@@ -567,9 +567,9 @@ function updateSubjects() {
   const oldValue = subjectFilter.value;
 
   const subjects = [...new Set(
-    questions
-      .filter(q => !grade || q.grade === grade)
-      .map(q => q.subject)
+   questions
+  .filter(q => q && q.subject && (!grade || q.grade === grade))
+  .map(q => q.subject)
   )];
 
   subjectFilter.innerHTML =
