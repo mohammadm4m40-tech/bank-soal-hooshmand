@@ -630,7 +630,8 @@ function getFilteredQuestions() {
   const difficulty = difficultyFilter.value;
   const search = searchInput.value.trim().toLowerCase();
 
-  return questions.filter(q => {
+return questions.filter(q => {
+  if (!q) return false;
     const matchesGrade = !grade || q.grade === grade;
     const matchesSubject = !subject || q.subject === subject;
     const matchesChapter = !chapter || q.chapter === chapter;
