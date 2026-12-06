@@ -569,7 +569,7 @@ function updateSubjects() {
   const subjects = [...new Set(
    questions
   .filter(q => q && q.subject && (!grade || q.grade === grade))
-  .map(q => q.subject)
+.map(q => q.subject)
   )];
 
   subjectFilter.innerHTML =
